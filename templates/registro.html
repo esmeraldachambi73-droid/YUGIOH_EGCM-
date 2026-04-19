@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card bg-dark border-warning shadow-lg" style="border-width: 2px;">
+            <div class="card-header bg-warning text-dark text-center py-3">
+                <h3 class="mb-0" style="font-family: 'MedievalSharp';">NUEVA INSCRIPCIÓN</h3>
+            </div>
+            <div class="card-body p-4">
+                <form action="/save_duelista" method="POST">
+                    
+                    <div class="mb-3">
+                        <label class="form-label text-warning fw-bold">Nombre Completo</label>
+                        <input type="text" name="nombre" class="form-control bg-secondary text-white border-0" 
+                               placeholder="Ej: Jaden Yuki" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label text-warning fw-bold">Mazo Principal (Deck)</label>
+                        <input type="text" name="deck" class="form-control bg-secondary text-white border-0" 
+                               placeholder="Ej: Héroe Elemental" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label text-warning fw-bold">Dormitorio / Rango</label>
+                        <select name="categoria" class="form-select bg-secondary text-white border-0" required>
+                            <option value="" selected disabled>Selecciona tu rango...</option>
+                            <option value="Slifer Red">Slifer Red (Principiante)</option>
+                            <option value="Ra Yellow">Ra Yellow (Intermedio)</option>
+                            <option value="Obelisk Blue">Obelisk Blue (Experto)</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label text-warning fw-bold">ID KCGN (Único)</label>
+                        <input type="text" name="id_duelista" class="form-control bg-secondary text-white border-0" 
+                               placeholder="Ej: KC-2026-X" required>
+                        <div class="form-text text-muted">Asegúrate de que el ID no se repita.</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" name="pago" value="Sí" id="pagoSwitch">
+                            <label class="form-check-label text-white" for="pagoSwitch">
+                                ¿Inscripción cancelada / pagada?
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-warning btn-lg fw-bold text-dark shadow">
+                            CONFIRMAR REGISTRO
+                        </button>
+                        <a href="/" class="btn btn-outline-light btn-sm mt-2">Cancelar y volver</a>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+        
+        <div class="mt-4 p-3 bg-secondary bg-opacity-25 rounded text-center">
+            <small class="text-warning">
+                Nota: Al registrarte, aceptas las reglas del Instituto de Duelos.
+            </small>
+        </div>
+    </div>
+</div>
+{% endblock %}

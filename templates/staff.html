@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card bg-dark border-info shadow h-100">
+            <div class="card-header bg-info text-dark fw-bold text-center">
+                <h4 class="mb-0">🛡️ STAFF DE JUECES</h4>
+            </div>
+            <div class="card-body">
+                <form action="/save_juez" method="POST" class="mb-4">
+                    <div class="input-group input-group-sm mb-2">
+                        <span class="input-group-text bg-secondary text-white border-0">Nombre</span>
+                        <input type="text" name="nombre" class="form-control bg-dark text-white border-secondary" required>
+                    </div>
+                    <div class="input-group input-group-sm mb-2">
+                        <span class="input-group-text bg-secondary text-white border-0">Rango</span>
+                        <select name="rango" class="form-select bg-dark text-white border-secondary">
+                            <option value="Juez Oficial">Juez Oficial</option>
+                            <option value="Juez Senior">Juez Senior</option>
+                            <option value="Head Judge">Head Judge</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-info btn-sm w-100 fw-bold">REGISTRAR JUEZ</button>
+                </form>
+
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover align-middle shadow-sm">
+                        <thead class="table-secondary text-dark">
+                            <tr><th>Nombre</th><th>Rango</th></tr>
+                        </thead>
+                        <tbody>
+                            {% for j in jueces %}
+                            <tr>
+                                <td class="fw-bold">{{ j.nombre }}</td>
+                                <td><span class="badge bg-info text-dark">{{ j.rango }}</span></td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="2" class="text-center text-muted">No hay jueces asignados</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card bg-dark border-warning shadow h-100">
+            <div class="card-header bg-warning text-dark fw-bold text-center">
+                <h4 class="mb-0">🏆 PREMIOS DISPONIBLES</h4>
+            </div>
+            <div class="card-body">
+                <form action="/save_premio" method="POST" class="mb-4">
+                    <div class="input-group input-group-sm mb-2">
+                        <span class="input-group-text bg-secondary text-white border-0">Puesto</span>
+                        <input type="text" name="puesto" class="form-control bg-dark text-white border-secondary" placeholder="Ej: 1er Lugar" required>
+                    </div>
+                    <div class="input-group input-group-sm mb-2">
+                        <span class="input-group-text bg-secondary text-white border-0">Premio</span>
+                        <input type="text" name="descripcion" class="form-control bg-dark text-white border-secondary" placeholder="Ej: Caja de Sobres" required>
+                    </div>
+                    <button type="submit" class="btn btn-warning btn-sm w-100 fw-bold text-dark">REGISTRAR PREMIO</button>
+                </form>
+
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover align-middle shadow-sm">
+                        <thead class="table-secondary text-dark">
+                            <tr><th>Puesto</th><th>Descripción</th></tr>
+                        </thead>
+                        <tbody>
+                            {% for p in premios %}
+                            <tr>
+                                <td class="text-warning fw-bold">{{ p.puesto }}</td>
+                                <td>{{ p.descripcion }}</td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="2" class="text-center text-muted">No hay premios registrados</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

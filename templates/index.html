@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h2 style="font-family: 'MedievalSharp'; color: #d4af37;">Panel de Duelos Actual</h2>
+        <p class="text-muted">Lista oficial de inscritos para el torneo del Instituto.</p>
+    </div>
+    <div class="col-md-4 text-end align-self-center">
+        <a href="/registro" class="btn btn-warning fw-bold shadow">
+            + Nueva Inscripción
+        </a>
+    </div>
+</div>
+
+<div class="card bg-dark border-secondary shadow-lg">
+    <div class="card-header border-secondary d-flex justify-content-between align-items-center">
+        <span class="fw-bold text-uppercase">Duelistas Confirmados</span>
+        <span class="badge bg-primary">{{ inscritos|length }} Registrados</span>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-dark table-hover mb-0">
+                <thead class="table-light text-dark">
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Mazo (Deck)</th>
+                        <th>Rango</th>
+                        <th>ID Duelista</th>
+                        <th>Pago</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for d in inscritos %}
+                    <tr>
+                        <td class="fw-bold">{{ d.nombre }}</td>
+                        <td class="text-info">{{ d.deck }}</td>
+                        <td>
+                            {% if d.categoria == 'Obelisk Blue' %}
+                                <span class="badge bg-primary">Obelisk Blue</span>
+                            {% elif d.categoria == 'Ra Yellow' %}
+                                <span class="badge bg-warning text-dark">Ra Yellow</span>
+                            {% else %}
+                                <span class="badge bg-danger">Slifer Red</span>
+                            {% endif %}
+                        </td>
+                        <td><code>{{ d.id_duelista }}</code></td>
+                        <td>
+                            {% if d.pago == 'Sí' %}
+                                <span class="text-success fw-bold">✓ Pagado</span>
+                            {% else %}
+                                <span class="text-danger fw-bold">✗ Pendiente</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-center">
+                            <a href="/delete/{{ d.id }}" 
+                               class="btn btn-sm btn-outline-danger" 
+                               onclick="return confirm('¿Descalificar a este duelista?')">
+                               Eliminar
+                            </a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center py-5">
+                            <div class="text-muted">
+                                <p>No hay duelistas en la base de datos.</p>
+                                <a href="/registro" class="btn btn-sm btn-outline-warning">Registrar ahora</a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-4">
+        <div class="card bg-secondary text-white p-3 text-center shadow border-0">
+            <h6>Estado del Staff</h6>
+            <a href="/gestion_staff" class="btn btn-sm btn-dark mt-2">Ver Jueces</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-secondary text-white p-3 text-center shadow border-0">
+            <h6>Premios Disponibles</h6>
+            <a href="/gestion_staff" class="btn btn-sm btn-dark mt-2">Ver Premios</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-secondary text-white p-3 text-center shadow border-0">
+            <h6>Rondas del Torneo</h6>
+            <button class="btn btn-sm btn-dark mt-2" disabled>Próximamente</button>
+        </div>
+    </div>
+</div>
+{% endblock %}

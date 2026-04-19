@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12 text-center">
+        <h2 style="font-family: 'MedievalSharp'; color: #d4af37;">Emparejamientos y Resultados</h2>
+        <p class="text-muted">Control de mesas y avance de las rondas oficiales.</p>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="card bg-dark border-warning shadow">
+            <div class="card-header bg-warning text-dark d-flex justify-content-between">
+                <span class="fw-bold">ESTADO DE COMPETENCIA</span>
+                <span class="badge bg-dark">En Curso</span>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-dark table-hover mb-0 text-center">
+                    <thead class="table-secondary text-dark">
+                        <tr>
+                            <th>N° Ronda</th>
+                            <th>Mesa</th>
+                            <th>Encuentro / Resultado</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for r in rondas %}
+                        <tr>
+                            <td><span class="badge bg-secondary">Ronda {{ r.numero_ronda }}</span></td>
+                            <td><strong class="text-warning">Mesa {{ r.mesa }}</strong></td>
+                            <td>{{ r.resultado }}</td>
+                            <td>
+                                <span class="badge bg-success">Finalizado</span>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="4" class="py-5">
+                                <p class="mb-0 text-muted">Aún no se han generado emparejamientos.</p>
+                                <small>Las rondas aparecerán aquí una vez que los jueces asignen las mesas.</small>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="mt-4 row">
+            <div class="col-md-6">
+                <div class="p-3 border border-secondary rounded bg-dark bg-opacity-50">
+                    <h6 class="text-warning">⚠️ Regla de Tiempo</h6>
+                    <small>Cada ronda tiene una duración máxima de 45 minutos. Al terminar, se aplican las reglas de tiempo de muerte súbita.</small>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="p-3 border border-secondary rounded bg-dark bg-opacity-50">
+                    <h6 class="text-warning">🛡️ Reporte de Resultados</h6>
+                    <small>Ambos duelistas deben presentarse en la mesa de jueces para confirmar el ganador de cada duelo.</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="text-center mt-4">
+    <a href="/" class="btn btn-outline-light btn-sm">Regresar al Inicio</a>
+</div>
+{% endblock %}

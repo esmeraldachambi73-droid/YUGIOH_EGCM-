@@ -1,0 +1,28 @@
+/* Estilo temático de Yu-Gi-Oh! */
+body {
+    background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), 
+                url('https://www.transparenttextures.com/patterns/dark-matter.png');
+}
+
+.card-torneo {
+    border: 2px solid #d4af37 !important;
+    border-radius: 15px;
+    background-color: #2b2b2b !important;
+}
+
+.btn-yugi {
+    background-color: #d4af37;
+    color: black;
+    font-weight: bold;
+    border: none;
+}
+
+.btn-yugi:hover {
+    background-color: #b8962d;
+    color: white;
+}
+
+/* Para que las letras resalten como en las cartas */
+h2, h3 {
+    text-shadow: 2px 2px #000;
+}
